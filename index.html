@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5efe7">
+    <title>Reremi World Designer</title>
+    <link rel="icon" type="image/svg+xml" href="reremi-logo.svg">
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <header class="app-header">
+      <div class="app-brand">
+        <img class="app-brand-icon" src="reremi-logo.svg" alt="">
+        <strong>Reremi WD</strong>
+      </div>
+      <nav class="tabs" aria-label="Workspace">
+        <button class="tab active" id="characters-tab" data-view="characters">Characters</button>
+        <button class="tab" id="maps-tab" data-view="maps">Relationships</button>
+        <button class="tab" id="family-trees-tab" data-view="familyTrees">Family tree</button>
+        <button class="tab" id="world-lore-tab" data-view="worldLore">Worldbase</button>
+      </nav>
+      <div class="header-actions">
+        <span class="sync-status" id="browser-save-status" aria-live="polite" hidden><span class="status-dot"></span><span id="browser-save-status-text">Auto-save on</span></span>
+        <label class="world-switcher">
+        <select class="select-input" id="world-filter" aria-label="Filter workspace by world"></select>
+      </label>
+        <button class="icon-button settings-button" id="open-settings" aria-label="Settings" title="Settings">⚙</button>
+      </div>
+    </header>
+
+    <main id="app">
+      <section class="workspace" id="characters-view">
+        <aside class="sidebar character-sidebar">
+          <div class="sidebar-heading">
+            <div>
+              <h1>Characters <span class="count" id="character-count">0</span></h1>
+            </div>
+            <button class="icon-button" id="add-character" aria-label="Add character" title="Add character">+</button>
+          </div>
+          <div class="character-grid" id="character-list"></div>
+        </aside>
+        <section class="detail-panel" id="character-detail" aria-live="polite"></section>
+      </section>
+
+      <section class="workspace hidden" id="maps-view">
+        <section class="relationship-view" id="relationship-view" aria-live="polite"></section>
+      </section>
+
+      <section class="workspace hidden" id="family-tree-view">
+        <aside class="sidebar family-tree-sidebar">
+          <div class="sidebar-heading">
+            <div>
+              <h1>Family trees <span class="count" id="family-tree-count">0</span></h1>
+            </div>
+            <button class="icon-button" id="add-family-tree" aria-label="Add family tree" title="Add family tree">+</button>
+          </div>
+          <div class="family-tree-list" id="family-tree-list"></div>
+        </aside>
+        <section class="family-tree-panel" id="family-tree-panel"></section>
+      </section>
+
+      <section class="workspace hidden" id="world-lore-view">
+        <aside class="sidebar lore-sidebar">
+          <div class="sidebar-heading">
+            <div>
+              <h1>Worldbase <span class="count" id="lore-file-count">0</span></h1>
+            </div>
+            <div class="sidebar-heading-actions">
+              <button class="icon-button lore-help" id="lore-markup-help" aria-label="Lore formatting legend" title="Formatting legend">?</button>
+              <button class="icon-button" id="add-lore-file" aria-label="Add lore text file" title="Add lore text file">+</button>
+            </div>
+          </div>
+          <div class="lore-file-list" id="lore-file-list"></div>
+        </aside>
+        <section class="lore-panel" id="lore-panel" aria-live="polite"></section>
+      </section>
+    </main>
+
+    <dialog id="modal" class="modal">
+      <form method="dialog" class="modal-card" id="modal-form">
+        <button class="modal-close icon-button" value="cancel" aria-label="Close dialog">×</button>
+        <div id="modal-content"></div>
+      </form>
+    </dialog>
+
+    <input id="import-rwd-file" type="file" accept=".rwd,application/json" hidden>
+    <div class="toast-region" id="toast-region" aria-live="polite"></div>
+    <script src="app.js"></script>
+  </body>
+</html>
